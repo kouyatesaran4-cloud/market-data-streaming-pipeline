@@ -1,2 +1,62 @@
 # market-data-streaming-pipeline
 Pipeline de streaming Databricks (Auto Loader, Delta) sur des transactions de marché crypto, flux public Binance
+
+# Market Data Streaming Pipeline
+
+Pipeline de données sur Databricks (PySpark, Delta Lake, Auto Loader) qui collecte
+des transactions de marché en quasi temps réel et calcule des indicateurs par minute.
+
+**Source :** flux WebSocket public de Binance (données de marché, sans clé d'API).
+**Paires suivies :** BTC/USDT, ETH/USDT, BNB/USDT, BTC/EUR.
+
+Projet technique à but pédagogique : il ne constitue pas un conseil d'investissement.
+
+## Indicateurs prévus (KPI)
+- Nombre de transactions et volume échangé par minute
+- VWAP (prix moyen pondéré par les volumes)
+- Volatilité sur fenêtre glissante
+- Détection de variations brutales de prix
+- Latence entre l'événement et son arrivée dans la table
+
+## Architecture
+
+```
+WebSocket Binance (transactions)
+      |
+      v
+Collecteur : fichiers JSON dans un Volume (un fichier toutes les 30 s)
+      |
+      v
+BRONZE : messages bruts (Delta), ingérés avec Auto Loader
+      |
+      v
+SILVER : typage, dédoublonnage (paire + id de transaction)
+      |
+      v
+GOLD : agrégats par minute et par paire
+      |
+      v
+Tableau de bord Databricks SQL
+
+Orchestration : Databricks Workflow
+```
+
+## Choix techniques
+- **Collecte par fichiers :** le collecteur écrit des fichiers dans un Volume, Auto Loader
+  les découvre ensuite. Cela évite de dépendre d'un stream permanent sur Databricks Free Edition.
+- **Mode `availableNow` :** chaque exécution traite les nouveaux fichiers puis s'arrête.
+- **Bronze brute :** les messages sont conservés tels quels, pour pouvoir tout rejouer.
+- **Clé de dédoublonnage :** paire + numéro de transaction (le numéro n'est unique que par paire).
+
+## Limites connues
+- Une connexion WebSocket Binance est coupée au bout de 24 heures maximum : le collecteur
+  devra se reconnecter automatiquement.
+- La paire BTC/EUR est peu active comparée aux paires en USDT.
+- Les données brutes ne sont pas publiées dans ce dépôt.
+
+## Avancement
+- [x] Semaine 1 : cadrage, test de connexion
+- [ ] Semaine 2 : collecte et ingestion bronze
+- [ ] Semaine 3 : silver et gold
+- [ ] Semaine 4 : orchestration et qualité des données
+- [ ] Semaine 5 : tableau de bord et finalisation
