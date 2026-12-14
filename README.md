@@ -53,6 +53,11 @@ Orchestration : Databricks Workflow
   devra se reconnecter automatiquement.
 - La paire BTC/EUR est peu active comparée aux paires en USDT.
 - Les données brutes ne sont pas publiées dans ce dépôt.
+- - Binance cesse ses services en France à la fin de 2026 (agrément MiCA). Le projet n'utilise
+  que les flux publics de marché, sans compte, mais leur accessibilité depuis la France
+  après cette date n'est pas garantie. La collecte est isolée dans un composant
+  remplaçable (le reste du pipeline lit des fichiers dans un Volume).
+- Les données brutes ne sont pas republiées ; seuls des agrégats sont présentés.
 
 ## Avancement
 - [x] Semaine 1 : cadrage, test de connexion
