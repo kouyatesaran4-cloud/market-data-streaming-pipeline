@@ -63,7 +63,7 @@ Orchestration : Databricks Workflow
 - **Méthode :** un notebook (`01_collecteur_trades`) se connecte au flux WebSocket public de Binance
   et écrit un fichier JSON toutes les 30 secondes dans un Volume Databricks.
 - **Fréquence :** une collecte manuelle de 30 minutes par jour, pour constituer un historique.
-  Elle sera remplacée par un Databricks Workflow planifié à la semaine 4.
+  Elle sera remplacée par un Databricks Workflow planifié à l'étape 4.
 - **Pourquoi un historique :** les indicateurs comme la volatilité sur fenêtre glissante ou la
   détection de variations brutales demandent plusieurs heures de données, réparties sur plusieurs jours.
 
