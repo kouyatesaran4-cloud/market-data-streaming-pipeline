@@ -68,10 +68,10 @@ Orchestration : Databricks Workflow
   détection de variations brutales demandent plusieurs heures de données, réparties sur plusieurs jours.
 
 ## Avancement
-- [x] Semaine 1 : cadrage, test de connexion
-- [x] Semaine 2 : collecte et ingestion bronze
+- [x] Etape 1 : cadrage, test de connexion
+- [x] Etape 2 : collecte et ingestion bronze
 - Ingestion incrémentale vérifiée : 18 008 lignes → relance à vide : 18 008 → après une nouvelle
   collecte de 3 267 messages : 21 275 lignes (seuls les nouveaux fichiers sont traités).
-- [ ] Semaine 3 : silver et gold
-- [ ] Semaine 4 : orchestration et qualité des données
-- [ ] Semaine 5 : tableau de bord et finalisation
+- [ ] Etape 3 : silver et gold
+- [ ] Etape 4 : orchestration et qualité des données
+- [ ] Etape 5 : tableau de bord et finalisation
