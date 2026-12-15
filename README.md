@@ -59,9 +59,19 @@ Orchestration : Databricks Workflow
   remplaçable (le reste du pipeline lit des fichiers dans un Volume).
 - Les données brutes ne sont pas republiées ; seuls des agrégats sont présentés.
 
+## Collecte des données
+- **Méthode :** un notebook (`01_collecteur_trades`) se connecte au flux WebSocket public de Binance
+  et écrit un fichier JSON toutes les 30 secondes dans un Volume Databricks.
+- **Fréquence :** une collecte manuelle de 30 minutes par jour, pour constituer un historique.
+  Elle sera remplacée par un Databricks Workflow planifié à la semaine 4.
+- **Pourquoi un historique :** les indicateurs comme la volatilité sur fenêtre glissante ou la
+  détection de variations brutales demandent plusieurs heures de données, réparties sur plusieurs jours.
+
 ## Avancement
 - [x] Semaine 1 : cadrage, test de connexion
-- [ ] Semaine 2 : collecte et ingestion bronze
+- [x] Semaine 2 : collecte et ingestion bronze
+- Ingestion incrémentale vérifiée : 18 008 lignes → relance à vide : 18 008 → après une nouvelle
+  collecte de 3 267 messages : 21 275 lignes (seuls les nouveaux fichiers sont traités).
 - [ ] Semaine 3 : silver et gold
 - [ ] Semaine 4 : orchestration et qualité des données
 - [ ] Semaine 5 : tableau de bord et finalisation
