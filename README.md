@@ -62,6 +62,15 @@ Orchestration : Databricks Workflow
 - **Gold recalculée en entier** à chaque exécution, pour éviter des minutes partielles.
   Évolution possible : ne recalculer que les minutes concernées.
 
+  ## Contrôles de qualité
+Le notebook `05_quality_checks` exécute six règles (bronze = Volume, taux de rejet silver,
+doublons, valeurs vides, prix et quantités positifs, gold = silver). Chaque exécution est
+historisée dans la table `quality_checks`, et le notebook s'arrête en erreur si une règle
+est violée, ce qui fait échouer une tâche de Workflow.
+
+Exemple : après une collecte non ingérée, `bronze_egale_volume` échoue (174 899 / 179 025),
+puis repasse à OK après ingestion.
+
 ## Résultats vérifiés
 - **Ingestion incrémentale :** 18 008 lignes en bronze, inchangées après une relance à vide,
   puis 21 275 après une collecte de 3 267 messages (seuls les nouveaux fichiers sont traités).
