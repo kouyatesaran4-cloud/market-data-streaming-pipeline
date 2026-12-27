@@ -5,7 +5,7 @@ des transactions de marché crypto en quasi temps réel (flux public Binance) et
 selon une architecture médaillon (bronze, silver, gold).
 
 Le projet est centré sur l'ingénierie de données : ingestion incrémentale, idempotence,
-contrôles de qualité automatisés, orchestration. Les indicateurs calculés sont volontairement simples.
+contrôles de qualité automatisés, orchestration.
 
 **Source :** flux WebSocket public de Binance (données de marché, sans clé d'API).
 **Paires suivies :** BTC/USDT, ETH/USDT, BNB/USDT, BTC/EUR.
