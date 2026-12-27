@@ -43,7 +43,7 @@ collecte → bronze → silver → gold → controles
 - Le job a été exécuté 23 fois avec un déclenchement horaire, puis le planning a été retiré
   pour préserver le quota de calcul de la Free Edition.
 
-!ajouetr image[Exécution du Workflow](docs/job_run.png)
+![Exécution du Workflow](docs/job_run.png)
 
 ## Contenu du dépôt
 | Notebook | Rôle |
@@ -80,8 +80,8 @@ dans la table `quality_checks`, et le notebook s'arrête en erreur si une règle
 Exemple : après une collecte non ingérée, `bronze_egale_volume` échoue (174 899 / 179 025),
 puis repasse à OK après ingestion.
 
-!ajouter image(docs/test_quality_check.png)
-!ajouter image(docs/historique_quality_check.png)
+![Contrôle en échec](docs/test_quality_check.png)
+![Historique des contrôles](docs/quality_check.png)
 
 ## Résultats vérifiés
 - **Ingestion incrémentale :** 18 008 lignes en bronze, inchangées après une relance à vide,
